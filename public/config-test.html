@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaRevela Config Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1e293b;
+            color: white;
+        }
+        .info {
+            background: #334155;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .label {
+            font-weight: bold;
+            color: #60a5fa;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 LaRevela Configuration Test</h1>
+    
+    <div class="info">
+        <div><span class="label">Contract Address:</span> <span id="contractAddress">Loading...</span></div>
+        <div><span class="label">RPC URL:</span> <span id="rpcUrl">Loading...</span></div>
+        <div><span class="label">Chain ID:</span> <span id="chainId">Loading...</span></div>
+    </div>
+
+    <script type="module">
+        // 这些变量会在 Vite 构建时被替换
+        const contractAddress = import.meta.env.VITE_CONTRACT_ADDRESS || 'Not set';
+        const rpcUrl = import.meta.env.VITE_RPC_URL || 'Not set';
+        const chainId = import.meta.env.VITE_CHAIN_ID || 'Not set';
+
+        document.getElementById('contractAddress').textContent = contractAddress;
+        document.getElementById('rpcUrl').textContent = rpcUrl;
+        document.getElementById('chainId').textContent = chainId;
+
+        console.log('Environment Variables:', {
+            VITE_CONTRACT_ADDRESS: contractAddress,
+            VITE_RPC_URL: rpcUrl,
+            VITE_CHAIN_ID: chainId
+        });
+    </script>
+</body>
+</html>
